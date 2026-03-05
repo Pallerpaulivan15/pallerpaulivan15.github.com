@@ -1,0 +1,60 @@
+# Define the menu with prices
+menu = {
+    "kikiam": 15.00,
+    "fishball": 15.00,
+    "kwek kwek": 20.00,
+    "tokneneng": 20.00
+}
+
+# Function to display the menu
+def display_menu():
+    print("\n" + "="*30)
+    print("Ate Elena's Street Eats Menu")
+    print("="*30)
+    for item, price in menu.items():
+        print(f"{item.title():<12} - ₱{price:.2f}")
+    print("="*30)
+
+# Function to take an order
+def take_order():
+    order = {}
+    while True:
+        display_menu()
+        item = input("\nEnter the item you want to order (or 'done' to finish): ").strip().lower()
+        if item == 'done':
+            break
+        if item in menu:
+            try:
+                quantity = int(input(f"How many {item} would you like? "))
+                if quantity > 0:
+                    order[item] = order.get(item, 0) + quantity
+                else:
+                    print("Please enter a quantity greater than 0.")
+            except ValueError:
+                print("Invalid quantity. Please enter a number.")
+        else:
+            print("Sorry, we don't have that item. Please choose from the menu.")
+    return order
+
+# Function to calculate the total bill
+def calculate_total(order):
+    total = 0
+    for item, quantity in order.items():
+        total += menu[item] * quantity
+    return total
+
+# Main function to run the POS system
+def main():
+    print("Welcome to Ate Elena's Street Eats!")
+    order = take_order()
+    if order:
+        print("\nYour Order:")
+        for item, quantity in order.items():
+            print(f"{item.title()}: {quantity} x ₱{menu[item]:.2f} = ₱{menu[item] * quantity:.2f}")
+        total = calculate_total(order)
+        print(f"\nTotal Amount: ₱{total:.2f}")
+    else:
+        print("No items ordered. Thank you for visiting!")
+
+if _name_ == "_main_":
+    main()
